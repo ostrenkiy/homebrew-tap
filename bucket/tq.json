@@ -1,5 +1,5 @@
 {
-    "version": "0.1.0",
+    "version": "0.2.0",
     "description": "Inbox for what coding agents leave behind",
     "homepage": "https://github.com/ostrenkiy/homebrew-tap",
     "license": "Apache-2.0",
@@ -8,9 +8,9 @@
     },
     "architecture": {
         "64bit": {
-            "extract_dir": "tq-v0.1.0-windows-amd64",
-            "hash": "783ed6b859b167dbf89fb0cf31ae51f8f7ebf01a3a9563f0a48a3c9eebedd70f",
-            "url": "https://github.com/ostrenkiy/homebrew-tap/releases/download/v0.1.0/tq-v0.1.0-windows-amd64.zip"
+            "extract_dir": "tq-v0.2.0-windows-amd64",
+            "hash": "baac7269a0e595c52d94ec949ba4ae7f1e99bcfc1aeb495b87354559c6f4697d",
+            "url": "https://github.com/ostrenkiy/homebrew-tap/releases/download/v0.2.0/tq-v0.2.0-windows-amd64.zip"
         }
     },
     "bin": "tq.exe",
