@@ -1,0 +1,21 @@
+{
+    "version": "0.1.0",
+    "description": "Inbox for what coding agents leave behind",
+    "homepage": "https://github.com/ostrenkiy/homebrew-tap",
+    "license": "Apache-2.0",
+    "suggest": {
+        "Git for Windows, whose Git Bash the hooks need": "main/git"
+    },
+    "architecture": {
+        "64bit": {
+            "extract_dir": "tq-v0.1.0-windows-amd64",
+            "hash": "783ed6b859b167dbf89fb0cf31ae51f8f7ebf01a3a9563f0a48a3c9eebedd70f",
+            "url": "https://github.com/ostrenkiy/homebrew-tap/releases/download/v0.1.0/tq-v0.1.0-windows-amd64.zip"
+        }
+    },
+    "bin": "tq.exe",
+    "notes": [
+        "Next: in a repository of yours, run: tq init",
+        "Restart Claude Code or Codex if one is running."
+    ]
+}
