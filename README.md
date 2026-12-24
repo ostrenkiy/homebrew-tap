@@ -7,6 +7,13 @@ to sort them at the end of its turn, and the next session starts with a list of 
 This repository holds what you need to install it: the entries for Homebrew and Scoop, and the
 [releases](https://github.com/ostrenkiy/homebrew-tap/releases). It is an early test version.
 
+The quickest way is to let your agent do it. In a repository of yours, tell Claude Code or Codex:
+
+> Install tq and set it up for this project. The guide is at
+> https://github.com/ostrenkiy/homebrew-tap/blob/main/GETTING-STARTED.md
+
+Agents: start with [this part](GETTING-STARTED.md#if-you-are-an-agent) of the guide.
+
 **macOS and Linux**, with [Homebrew](https://brew.sh):
 
 ```sh
