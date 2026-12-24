@@ -2,29 +2,29 @@
 class Tq < Formula
   desc "Inbox for what coding agents leave behind"
   homepage "https://github.com/ostrenkiy/homebrew-tap"
-  version "0.2.0"
+  version "0.3.0"
   license "Apache-2.0"
 
   # One file for both processors; Homebrew's style wants each to be named.
   on_macos do
     on_arm do
-      url "https://github.com/ostrenkiy/homebrew-tap/releases/download/v0.2.0/tq-v0.2.0-macos.zip"
-      sha256 "7920dc9db68aff32e993826505c005dbd2d1a78cb4c786a6e54e4a76a9d6c415"
+      url "https://github.com/ostrenkiy/homebrew-tap/releases/download/v0.3.0/tq-v0.3.0-macos.zip"
+      sha256 "f7a17fdc7f69e930d0fe6c9fc7265a2c87ec6e1c852f0e1d6e07a19e5b355fc3"
     end
     on_intel do
-      url "https://github.com/ostrenkiy/homebrew-tap/releases/download/v0.2.0/tq-v0.2.0-macos.zip"
-      sha256 "7920dc9db68aff32e993826505c005dbd2d1a78cb4c786a6e54e4a76a9d6c415"
+      url "https://github.com/ostrenkiy/homebrew-tap/releases/download/v0.3.0/tq-v0.3.0-macos.zip"
+      sha256 "f7a17fdc7f69e930d0fe6c9fc7265a2c87ec6e1c852f0e1d6e07a19e5b355fc3"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/ostrenkiy/homebrew-tap/releases/download/v0.2.0/tq-v0.2.0-linux-amd64.tar.gz"
-      sha256 "3c4b36ed770d053042bd78fbeb7fbb07ca3dd3346a0a9d07f426f1ca67021f8c"
+      url "https://github.com/ostrenkiy/homebrew-tap/releases/download/v0.3.0/tq-v0.3.0-linux-amd64.tar.gz"
+      sha256 "2bfbc161a219b5ebc0ce06b172c5c77907f4e2491bbd8bb2288d0b149c3c4ab7"
     end
     on_arm do
-      url "https://github.com/ostrenkiy/homebrew-tap/releases/download/v0.2.0/tq-v0.2.0-linux-arm64.tar.gz"
-      sha256 "ce146d186f54e31625fb5054d28f662c013f5dc4f26696f4d4006cd72adfbbea"
+      url "https://github.com/ostrenkiy/homebrew-tap/releases/download/v0.3.0/tq-v0.3.0-linux-arm64.tar.gz"
+      sha256 "75f1b818116476d222b63fad3012a511fb0717637ce942744c85dab1fb6d0904"
     end
   end
 
