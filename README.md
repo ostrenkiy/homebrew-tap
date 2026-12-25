@@ -32,7 +32,7 @@ scoop install bycatch/bycatch
 Then, in a repository of yours, run `bycatch init`. The [guide](GETTING-STARTED.md) takes you through the
 first session, updating, and taking Bycatch out again. It also has a way without Homebrew or Scoop.
 
-Something confused you or broke? [Open an issue](https://github.com/ostrenkiy/homebrew-tap/issues)
-with what `bycatch version` prints and your system. Issues are public, so leave out anything private.
+Something confused you or broke? [Start a discussion](https://github.com/ostrenkiy/bycatch/discussions/new/choose)
+with what `bycatch version` prints and your system. Discussions are public, so leave out anything private.
 
 Apache-2.0. The licences of what is compiled in are in each download, in `THIRD_PARTY.md`.
