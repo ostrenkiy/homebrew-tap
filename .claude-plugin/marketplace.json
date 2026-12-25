@@ -9,8 +9,8 @@
       "name": "bycatch",
       "source": {
         "source": "archive",
-        "url": "https://github.com/ostrenkiy/homebrew-tap/releases/download/v0.5.1/bycatch-v0.5.1-claude-code-plugin.zip",
-        "sha256": "e1a3523447f6cd3945776643264b22d02f1f4a3f683f1dcea07073062381a9f9"
+        "url": "https://github.com/ostrenkiy/homebrew-tap/releases/download/v0.6.0/bycatch-v0.6.0-claude-code-plugin.zip",
+        "sha256": "d20809ca10fa170f078998bf73c3becba48b40867947fe3f0f6cdb57ef969760"
       },
       "description": "Catches what your coding agent notices and does not finish, has it sorted, and sends each item to where your project keeps such things. Brings the program for macOS, Linux and Windows."
     }
