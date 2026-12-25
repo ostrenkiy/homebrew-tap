@@ -1,36 +1,40 @@
 # Bycatch
 
-Bycatch is an inbox for what coding agents leave behind: follow-ups, decisions, ideas and questions that
-turn up in a session of Claude Code or Codex and would be gone with it. The agent notes them, is asked
-to sort them at the end of its turn, and the next session starts with a list of what is still open.
+**Your coding agent notices a lot. Bycatch keeps what matters, and your backlog clean.** It works with Claude Code and
+Codex, on macOS, Linux and Windows. What it does is told [on its own page](https://github.com/ostrenkiy/bycatch).
 
-This repository holds what you need to install it: the entries for Homebrew and Scoop, and the
-[releases](https://github.com/ostrenkiy/homebrew-tap/releases). It is an early test version.
+This repository holds what you need to install it: the one line, the entries for Homebrew and Scoop, and the
+[releases](https://github.com/ostrenkiy/homebrew-tap/releases). It is an early version.
 
-Up to v0.4.0 it was called `tq`. If you have that, the guide says [how to change over](GETTING-STARTED.md#if-you-had-tq).
+**macOS and Linux:**
 
-The quickest way is to let your agent do it. In a repository of yours, tell Claude Code or Codex:
+```sh
+curl -fsSL https://raw.githubusercontent.com/ostrenkiy/homebrew-tap/main/install.sh | sh
+```
 
-> Install Bycatch and set it up for this project. The guide is at
-> https://github.com/ostrenkiy/homebrew-tap/blob/main/GETTING-STARTED.md
+**Windows**, in PowerShell:
 
-Agents: start with [this part](GETTING-STARTED.md#if-you-are-an-agent) of the guide.
+```powershell
+irm https://raw.githubusercontent.com/ostrenkiy/homebrew-tap/main/install.ps1 | iex
+```
 
-**macOS and Linux**, with [Homebrew](https://brew.sh):
+It installs one program, says what it will change, and asks where your tasks should go. Then every Git repository on the
+computer has an inbox. `bycatch setup --remove` takes everything out again.
+
+You prefer [Homebrew](https://brew.sh) or [Scoop](https://scoop.sh)? Install it with one of these, then run `bycatch setup`:
 
 ```sh
 brew install ostrenkiy/tap/bycatch
 ```
-
-**Windows**, with [Scoop](https://scoop.sh) and [Git for Windows](https://git-scm.com/downloads/win):
 
 ```powershell
 scoop bucket add bycatch https://github.com/ostrenkiy/homebrew-tap
 scoop install bycatch/bycatch
 ```
 
-Then, in a repository of yours, run `bycatch init`. The [guide](GETTING-STARTED.md) takes you through the
-first session, updating, and taking Bycatch out again. It also has a way without Homebrew or Scoop.
+The [guide](GETTING-STARTED.md) takes you through the first session, updating, and taking Bycatch out again. Agents: start with
+[this part](GETTING-STARTED.md#if-you-are-an-agent). Up to v0.4.0 it was called `tq`; the guide says
+[how to change over](GETTING-STARTED.md#if-you-had-tq).
 
 Something confused you or broke? [Start a discussion](https://github.com/ostrenkiy/bycatch/discussions/new/choose)
 with what `bycatch version` prints and your system. Discussions are public, so leave out anything private.

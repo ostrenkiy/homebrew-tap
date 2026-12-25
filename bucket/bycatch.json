@@ -1,5 +1,5 @@
 {
-    "version": "0.5.1",
+    "version": "0.6.0",
     "description": "Inbox for what coding agents leave behind",
     "homepage": "https://github.com/ostrenkiy/homebrew-tap",
     "license": "Apache-2.0",
@@ -8,14 +8,14 @@
     },
     "architecture": {
         "64bit": {
-            "extract_dir": "bycatch-v0.5.1-windows-amd64",
-            "hash": "6caae0ead71a73bfd14f4d827e02acea3a72e2a085b10385b7b37590d2b1ae30",
-            "url": "https://github.com/ostrenkiy/homebrew-tap/releases/download/v0.5.1/bycatch-v0.5.1-windows-amd64.zip"
+            "extract_dir": "bycatch-v0.6.0-windows-amd64",
+            "hash": "51ec90fffc94cf82aa9c0b9d0a27cf727f9f5c5cf29b4302011d2887ec63c2ca",
+            "url": "https://github.com/ostrenkiy/homebrew-tap/releases/download/v0.6.0/bycatch-v0.6.0-windows-amd64.zip"
         }
     },
     "bin": "bycatch.exe",
     "notes": [
-        "Next: in a repository of yours, run: bycatch init",
+        "Next, once for this computer: bycatch setup",
         "Restart Claude Code or Codex if one is running."
     ]
 }
