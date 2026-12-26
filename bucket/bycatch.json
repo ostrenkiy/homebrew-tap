@@ -1,5 +1,5 @@
 {
-    "version": "0.7.0",
+    "version": "0.8.0",
     "description": "Inbox for what coding agents leave behind",
     "homepage": "https://github.com/ostrenkiy/homebrew-tap",
     "license": "Apache-2.0",
@@ -8,9 +8,9 @@
     },
     "architecture": {
         "64bit": {
-            "extract_dir": "bycatch-v0.7.0-windows-amd64",
-            "hash": "a48c893cdb3f7c3ae2c236881fa3873ddc6633aca4fe62b5eb369247bd9d45d4",
-            "url": "https://github.com/ostrenkiy/homebrew-tap/releases/download/v0.7.0/bycatch-v0.7.0-windows-amd64.zip"
+            "extract_dir": "bycatch-v0.8.0-windows-amd64",
+            "hash": "eb066e01435057683415c0cf5f23b09b8c22e3cac15dee7bffabaeec011037f0",
+            "url": "https://github.com/ostrenkiy/homebrew-tap/releases/download/v0.8.0/bycatch-v0.8.0-windows-amd64.zip"
         }
     },
     "bin": "bycatch.exe",

@@ -1,10 +1,11 @@
 #!/bin/sh
-# Installs Bycatch v0.7.0 on macOS and Linux and sets this computer up:
+# Installs Bycatch v0.8.0 on macOS and Linux and sets this computer up:
 #
 #   curl -fsSL https://raw.githubusercontent.com/ostrenkiy/homebrew-tap/main/install.sh | sh
 #
 # It downloads one archive, checks it against the checksum below, copies the program to
-# ~/.local/bin and runs `bycatch setup`, which says what it will change and asks one question.
+# ~/.local/bin and runs `bycatch setup`, which says what it will change and asks two questions.
+# A program that is here already on a computer that was never set up is only updated.
 # Options after "sh -s --" go to `bycatch setup`. To take everything out: bycatch setup --remove
 # Written by `go run ./release` in the repository of Bycatch. Do not edit it here.
 set -eu
@@ -17,9 +18,9 @@ fail() {
 # Everything is in a function, so that half a download does nothing.
 main() {
 	case "$(uname -s)-$(uname -m)" in
-	Darwin-*) url=https://github.com/ostrenkiy/homebrew-tap/releases/download/v0.7.0/bycatch-v0.7.0-macos.zip sum=48a3ee79582caa6b799d7ce89857d711389003ba625c038f3a269bbd17dd4b96 ;;
-	Linux-x86_64 | Linux-amd64) url=https://github.com/ostrenkiy/homebrew-tap/releases/download/v0.7.0/bycatch-v0.7.0-linux-amd64.tar.gz sum=82e5fba738db6642107355a55df15f0568ff87e7f38f3674eb5c4b528967a031 ;;
-	Linux-aarch64 | Linux-arm64) url=https://github.com/ostrenkiy/homebrew-tap/releases/download/v0.7.0/bycatch-v0.7.0-linux-arm64.tar.gz sum=44d79e4a06e78e985ebd38ee77db778037702f7ba1d5370534db32019af72be0 ;;
+	Darwin-*) url=https://github.com/ostrenkiy/homebrew-tap/releases/download/v0.8.0/bycatch-v0.8.0-macos.zip sum=e412ef720d8422e2dd3222f749ddf20174679e7a246e9acfca52b51a37dec786 ;;
+	Linux-x86_64 | Linux-amd64) url=https://github.com/ostrenkiy/homebrew-tap/releases/download/v0.8.0/bycatch-v0.8.0-linux-amd64.tar.gz sum=828acffbe470d3d33c5389738f54cf23bb6c64b4c716f35d90e087e49d6a03c5 ;;
+	Linux-aarch64 | Linux-arm64) url=https://github.com/ostrenkiy/homebrew-tap/releases/download/v0.8.0/bycatch-v0.8.0-linux-arm64.tar.gz sum=9d6352d8c28bcdd20583a377e9b19b60c33e0824dc7baf0423c6a4f75ef01ee2 ;;
 	Linux-*) fail "there is no download for a Linux computer of the type $(uname -m) yet." ;;
 	*) fail "this line is for macOS and Linux. The one for Windows is at https://github.com/ostrenkiy/homebrew-tap" ;;
 	esac
@@ -33,7 +34,17 @@ main() {
 			exit 1
 		}
 	else
+		had=
+		[ ! -x "${BYCATCH_INSTALL_DIR:-$HOME/.local/bin}/bycatch" ] || had=1
 		get
+		# An update writes no hooks for somebody who never ran the setup, such as a person who has only
+		# repositories with files from `bycatch init`. Options say that a setup is wanted.
+		if [ -n "$had" ] && [ $# -eq 0 ] && never_set_up; then
+			run=bycatch
+			command -v bycatch >/dev/null 2>&1 || run=$program
+			echo "This computer was never set up, so nothing else was changed. To set it up: $run setup"
+			return
+		fi
 	fi
 
 	# The script itself comes through standard input, so a person is asked at the terminal.
@@ -42,6 +53,14 @@ main() {
 	else
 		"$program" setup "$@" </dev/null
 	fi
+}
+
+# The program says it, asked in an empty folder. Without a clear answer the setup runs.
+never_set_up() {
+	case "$(cd "$work" && "$program" check --json 2>/dev/null </dev/null)" in
+	*'"part":"setup","code":"none"'*) return 0 ;;
+	esac
+	return 1
 }
 
 get() {
