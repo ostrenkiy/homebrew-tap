@@ -1,4 +1,4 @@
-# Installs Bycatch v0.6.0 on Windows and sets this computer up:
+# Installs Bycatch v0.7.0 on Windows and sets this computer up:
 #
 #   irm https://raw.githubusercontent.com/ostrenkiy/homebrew-tap/main/install.ps1 | iex
 #
@@ -12,8 +12,8 @@
 & {
     $ErrorActionPreference = 'Stop'
     $ProgressPreference = 'SilentlyContinue' # drawing it makes a download many times slower in 5.1
-    $url = 'https://github.com/ostrenkiy/homebrew-tap/releases/download/v0.6.0/bycatch-v0.6.0-windows-amd64.zip'
-    $sum = '51ec90fffc94cf82aa9c0b9d0a27cf727f9f5c5cf29b4302011d2887ec63c2ca'
+    $url = 'https://github.com/ostrenkiy/homebrew-tap/releases/download/v0.7.0/bycatch-v0.7.0-windows-amd64.zip'
+    $sum = 'a48c893cdb3f7c3ae2c236881fa3873ddc6633aca4fe62b5eb369247bd9d45d4'
     $name = $url.Substring($url.LastIndexOf('/') + 1)
 
     $here = Get-Command bycatch -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1

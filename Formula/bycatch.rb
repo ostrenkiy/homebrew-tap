@@ -2,29 +2,29 @@
 class Bycatch < Formula
   desc "Inbox for what coding agents leave behind"
   homepage "https://github.com/ostrenkiy/homebrew-tap"
-  version "0.6.0"
+  version "0.7.0"
   license "Apache-2.0"
 
   # One file for both processors; Homebrew's style wants each to be named.
   on_macos do
     on_arm do
-      url "https://github.com/ostrenkiy/homebrew-tap/releases/download/v0.6.0/bycatch-v0.6.0-macos.zip"
-      sha256 "1d212bd58e967f4155bb9a9b2132a4f7a0cefd78f84bda5018b74a51185f178f"
+      url "https://github.com/ostrenkiy/homebrew-tap/releases/download/v0.7.0/bycatch-v0.7.0-macos.zip"
+      sha256 "48a3ee79582caa6b799d7ce89857d711389003ba625c038f3a269bbd17dd4b96"
     end
     on_intel do
-      url "https://github.com/ostrenkiy/homebrew-tap/releases/download/v0.6.0/bycatch-v0.6.0-macos.zip"
-      sha256 "1d212bd58e967f4155bb9a9b2132a4f7a0cefd78f84bda5018b74a51185f178f"
+      url "https://github.com/ostrenkiy/homebrew-tap/releases/download/v0.7.0/bycatch-v0.7.0-macos.zip"
+      sha256 "48a3ee79582caa6b799d7ce89857d711389003ba625c038f3a269bbd17dd4b96"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/ostrenkiy/homebrew-tap/releases/download/v0.6.0/bycatch-v0.6.0-linux-amd64.tar.gz"
-      sha256 "67751e3cf8727ea997cf3c9c14f7511bad9718ab1e55c7a6da6843d48cec5a90"
+      url "https://github.com/ostrenkiy/homebrew-tap/releases/download/v0.7.0/bycatch-v0.7.0-linux-amd64.tar.gz"
+      sha256 "82e5fba738db6642107355a55df15f0568ff87e7f38f3674eb5c4b528967a031"
     end
     on_arm do
-      url "https://github.com/ostrenkiy/homebrew-tap/releases/download/v0.6.0/bycatch-v0.6.0-linux-arm64.tar.gz"
-      sha256 "41d07a5c67cf22323e1695017c898b7e49387cf95727afa107712d53b1c232f5"
+      url "https://github.com/ostrenkiy/homebrew-tap/releases/download/v0.7.0/bycatch-v0.7.0-linux-arm64.tar.gz"
+      sha256 "44d79e4a06e78e985ebd38ee77db778037702f7ba1d5370534db32019af72be0"
     end
   end
 

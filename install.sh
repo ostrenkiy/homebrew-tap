@@ -1,5 +1,5 @@
 #!/bin/sh
-# Installs Bycatch v0.6.0 on macOS and Linux and sets this computer up:
+# Installs Bycatch v0.7.0 on macOS and Linux and sets this computer up:
 #
 #   curl -fsSL https://raw.githubusercontent.com/ostrenkiy/homebrew-tap/main/install.sh | sh
 #
@@ -17,9 +17,9 @@ fail() {
 # Everything is in a function, so that half a download does nothing.
 main() {
 	case "$(uname -s)-$(uname -m)" in
-	Darwin-*) url=https://github.com/ostrenkiy/homebrew-tap/releases/download/v0.6.0/bycatch-v0.6.0-macos.zip sum=1d212bd58e967f4155bb9a9b2132a4f7a0cefd78f84bda5018b74a51185f178f ;;
-	Linux-x86_64 | Linux-amd64) url=https://github.com/ostrenkiy/homebrew-tap/releases/download/v0.6.0/bycatch-v0.6.0-linux-amd64.tar.gz sum=67751e3cf8727ea997cf3c9c14f7511bad9718ab1e55c7a6da6843d48cec5a90 ;;
-	Linux-aarch64 | Linux-arm64) url=https://github.com/ostrenkiy/homebrew-tap/releases/download/v0.6.0/bycatch-v0.6.0-linux-arm64.tar.gz sum=41d07a5c67cf22323e1695017c898b7e49387cf95727afa107712d53b1c232f5 ;;
+	Darwin-*) url=https://github.com/ostrenkiy/homebrew-tap/releases/download/v0.7.0/bycatch-v0.7.0-macos.zip sum=48a3ee79582caa6b799d7ce89857d711389003ba625c038f3a269bbd17dd4b96 ;;
+	Linux-x86_64 | Linux-amd64) url=https://github.com/ostrenkiy/homebrew-tap/releases/download/v0.7.0/bycatch-v0.7.0-linux-amd64.tar.gz sum=82e5fba738db6642107355a55df15f0568ff87e7f38f3674eb5c4b528967a031 ;;
+	Linux-aarch64 | Linux-arm64) url=https://github.com/ostrenkiy/homebrew-tap/releases/download/v0.7.0/bycatch-v0.7.0-linux-arm64.tar.gz sum=44d79e4a06e78e985ebd38ee77db778037702f7ba1d5370534db32019af72be0 ;;
 	Linux-*) fail "there is no download for a Linux computer of the type $(uname -m) yet." ;;
 	*) fail "this line is for macOS and Linux. The one for Windows is at https://github.com/ostrenkiy/homebrew-tap" ;;
 	esac

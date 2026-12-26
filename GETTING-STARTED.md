@@ -76,7 +76,7 @@ You can skip this.
   carry your address. `bycatch setup --here` lets it use the same inbox, and with `--apart` it gets one of its own. A
   worktree needs neither.
 - **With an inbox on a server or in an account** each repository needs your yes once on each computer. Your agent asks, and
-  the notes wait until then. After an update from v0.5.1 or older it asks once for the repositories you use already.
+  the notes wait until then. `bycatch setup --projects` takes one answer for all of them. After an update from v0.5.1 or older it asks once for the repositories you use already.
 
 ## 3. Your first session
 
@@ -149,13 +149,16 @@ As with everything an agent reads, the items it works with are part of its conve
 
 ## Update
 
-Run the line of [step 1](#1-set-up-your-computer) again. With Homebrew it is `brew upgrade bycatch`, with Scoop
-`scoop update` and then `scoop update bycatch`. Your inbox and your choices stay. The release notes say what is new. Update Bycatch on every computer where you work on the same
+A session tells you when there is a new version, and your agent updates it after your yes. `bycatch version --latest` looks now and
+names the command, and `bycatch version --notice off` ends these messages on this computer ([what is asked](https://github.com/ostrenkiy/bycatch/blob/main/docs/security.md#what-touches-the-network)).
+
+By hand: run the line of [step 1](#1-set-up-your-computer) again. With Homebrew it is `brew upgrade bycatch`, with Scoop
+`scoop update` and then `scoop update bycatch`; if you set the computer up with `bycatch setup`, run that once more after either. Your inbox and your choices stay. The release notes say what is new. Update Bycatch on every computer where you work on the same
 repository.
 
 Then, in each repository that you set up with `bycatch init`, run `bycatch init` once more, commit what it changes,
 and restart Claude Code. Until then `bycatch check` says that files are from another version. A computer that you
-set up with `bycatch setup` needs nothing more.
+set up with `bycatch setup` needs nothing in its repositories.
 
 A new version can change how the inbox is stored, and an older one cannot open it after that. You need not copy
 anything: before Bycatch changes an inbox it copies it, checks that the copy is whole, and says in one line where
@@ -210,7 +213,7 @@ A server for several computers goes on working with both; how to move it is
 Ask your agent: "Is Bycatch working?" It runs `bycatch check`, and so can you, in the project in question. The
 first line is the answer. Below it stand the program, Claude Code and Codex, the inbox and each place your
 items go to, with one next step wherever something is wrong. It changes nothing. It also names what only you or your
-agent can see, such as GitHub or Linear, or whether you trusted the hooks in Codex. `bycatch check --report` prints
+agent can see, such as GitHub or Linear. For Codex it says whether you trusted the hooks, where it finds Codex on the computer. `bycatch check --report` prints
 a short text for a bug report, without names, paths, addresses or notes. The command came after v0.5.1: an older version
 answers "unknown command", and an update helps.
 
@@ -271,6 +274,29 @@ net** at the bottom of the panel, or `/net off`, hides both in all your projects
 
 **In Codex, and wherever Claude Code cannot draw,** there is no panel. You get the same through the chat: the agent
 puts to you what needs your word, by number and title, and does what you answer. Ask "what waits for me?" to see it all.
+
+## The plugin for Codex
+
+From v0.7.0 on. In a terminal:
+
+```sh
+codex plugin marketplace add ostrenkiy/homebrew-tap
+codex plugin add bycatch@bycatch
+```
+
+1. **Trust its hooks.** Codex leaves that step to you. In a terminal it asks "Hooks need review" at the next start: choose
+   "Trust all and continue", or look at them first, each says what it does. In the app: Settings, Hooks, "Trust all". Nothing of Bycatch runs before that.
+2. **Say yes to the setup.** The plugin is small and does not hold the program. If Bycatch is not on this computer, your
+   agent says so in the next session and offers to fetch it. It asks you one question, where tasks and ideas should go. If the program is there and was never
+   set up, the agent offers that too, once a week at most.
+
+After that, a session notes what it leaves behind and asks you once, as in Claude Code.
+
+- **You have Bycatch already?** The plugin uses it. `bycatch setup` sees the plugin and leaves hooks and skill to it, so
+  nothing runs twice.
+- **Updates.** The program is updated as before, and the plugin needs nothing for that. When the plugin itself changes,
+  get it with `codex plugin marketplace upgrade`. Codex then asks you to trust the hooks once more.
+- **Take it out:** `codex plugin remove bycatch@bycatch`. The program stays; `bycatch setup --remove` takes that out.
 
 ## With Homebrew or Scoop
 
